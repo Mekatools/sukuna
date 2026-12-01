@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RYŌMEN SUKUNA — The King of Curses</title>
+  <meta name="description" content="An avant-garde living archive and interactive domain of Ryōmen Sukuna, the Disgraced One.">
+
+  <!-- Editorial & Classical Japanese Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Shippori+Mincho:wght@400;700;900&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <!-- Smooth Scrolling Engine (Lenis pinned CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-shrine">
+
+  <!-- Background Living Canvas: Reflective Cursed Water & Ambient Embers -->
+  <canvas id="domain-canvas" aria-hidden="true"></canvas>
+
+  <!-- Interactive Blade Cleave Layer (Dynamic Cutting Physics) -->
+  <canvas id="slice-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation & Calamity Gauge -->
+  <header class="domain-header">
+    <div class="header-mark">
+      <span class="kanji-seal">宿儺</span>
+      <span class="era-tag">HEIAN ERA • YEAR 1000</span>
+    </div>
+    <div class="header-controls">
+      <button id="furnace-toggle" class="control-btn" aria-label="Toggle Kamino Fire Mode">
+        <span class="btn-indicator"></span>
+        <span class="btn-text">FURNACE: DORMANT</span>
+      </button>
+      <div class="finger-counter">
+        <span class="counter-label">VESSEL INTEGRITY</span>
+        <span class="counter-value" id="finger-count">20 / 20 FINGERS</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scroll Narrative -->
+  <main id="smooth-content">
+
+    <!-- HERO STAGE: The King's Awakening -->
+    <section class="stage hero-stage" id="awakening">
+      <div class="hero-backdrop-kanji" aria-hidden="true">伏魔御廚子</div>
+      
+      <div class="hero-content">
+        <div class="eyebrow-line">
+          <span class="crest-dot"></span>
+          <span>THE KING OF CURSES • RYŌMEN SUKUNA</span>
+        </div>
+        
+        <h1 class="hero-title">
+          <span class="title-line">DIVINE</span>
+          <span class="title-line italic-accent">CALAMITY</span>
+        </h1>
+
+        <p class="hero-subtext">
+          Throughout heaven and earth, he alone stands unburdened by love, morality, or equals. 
+          Step into the infinite expanse of bleached bone, coagulated blood, and absolute supremacy.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#reliquary" class="action-btn primary-action">
+            <span>UNSEAL RELIQUARY</span>
+          </a>
+          <span class="slice-instruction">DRAG CURSOR ANYWHERE TO CLEAVE</span>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue">
+        <span class="scroll-label">DESCEND INTO THE DOMAIN</span>
+        <div class="scroll-pillar"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THE 20 CURSED FINGERS RELIQUARY -->
+    <section class="stage reliquary-stage" id="reliquary">
+      <div class="stage-header">
+        <span class="section-kanji">呪物</span>
+        <h2 class="stage-title">The Twenty Relics</h2>
+        <p class="stage-description">
+          Wax-sealed remnants of indestructible cursed flesh. Each finger holds a tenth of his primordial soul.
+        </p>
+      </div>
+
+      <div class="reliquary-grid" id="reliquary-container">
+        <!-- Injected dynamically via script.js for deep interactive lore -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: FUKUMA MIZUSHI (THE ANATOMY OF CUTTING) -->
+    <section class="stage domain-stage" id="shrine">
+      <div class="stage-header centered">
+        <span class="section-kanji">領域展開</span>
+        <h2 class="stage-title">Malevolent Shrine</h2>
+        <p class="stage-description">
+          A domain without a barrier—a divine feat painting upon the canvas of reality itself.
+        </p>
+      </div>
+
+      <div class="techniques-showcase">
+        <div class="technique-card" data-technique="dismantle">
+          <div class="card-kanji">解</div>
+          <h3 class="card-title">Dismantle</h3>
+          <p class="card-copy">The standard slashing offensive, calibrated against inanimate matter and sorcery to bifurcate targets cleanly with zero friction.</p>
+          <div class="card-status">PASSIVE RANGE: 200M</div>
+        </div>
+
+        <div class="technique-card highlight-sanguine" data-technique="cleave">
+          <div class="card-kanji">捌</div>
+          <h3 class="card-title">Cleave</h3>
+          <p class="card-copy">The lethal surgical strike. It tailors its cursed power output to the exact toughness and resilience of the target to guarantee decapitation.</p>
+          <div class="card-status">ADAPTIVE LETHALITY: 100%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KAMINO (THE DIVINE FURNACE) -->
+    <section class="stage furnace-stage" id="kamino">
+      <div class="furnace-overlay-glow" aria-hidden="true"></div>
+      <div class="furnace-content">
+        <div class="furnace-badge">DIVINE FLAME • 開</div>
+        <h2 class="furnace-title">“OPEN” — KAMINO</h2>
+        <p class="furnace-subtext">
+          Following the surgical pulverization of Cleave and Dismantle, the resulting dust is ignited into an inescapable thermobaric incineration.
+        </p>
+        <button id="ignite-button" class="ignite-trigger">
+          <span class="ignite-flare"></span>
+          <span class="ignite-label">UNLEASH FLAME ARROW</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER: THE HEIAN IMPERIUM -->
+    <footer class="domain-footer">
+      <div class="footer-crest">両面宿儺</div>
+      <p class="footer-quote">
+        “A curse should be natural. Like death, disease, or a storm. I am simply nature.”
+      </p>
+      <div class="footer-meta">
+        <span>ARCHIVED UNDER TENTH-CENTURY JUJUTSU PROTOCOLS</span>
+        <a href="#awakening" class="back-to-top">RETURN TO APEX ↑</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
