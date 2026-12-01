@@ -1,903 +1,604 @@
 /* ==========================================================================
-   RYŌMEN SUKUNA — SITE-OF-THE-DAY MASTER STYLESHEET
-   Aesthetic: Fluid Editorial, 35mm Analog Grain, Torn Talismans, Slashed Void
-   Zero generic cards. Zero boxed templates.
+   RYŌMEN SUKUNA — THE MALEVOLENT CRUCIBLE
+   Pure Spatial Apparatus • Zero Generic Web Blocks • Analog Film Grain
    ========================================================================== */
 
 :root {
-  --bg-void: #060506;
-  --bg-blood: #0c0809;
-  --text-bone: #f1ebd9;
-  --text-muted: #8c8278;
-  --crimson-seal: #a81c1c;
-  --crimson-glow: rgba(168, 28, 28, 0.55);
-  --parchment-base: #dfd4bf;
-  --parchment-ink: #1a1512;
-  --flame-pure: #ff4500;
-  --flame-amber: #ffaa00;
+  --void-black: #050405;
+  --coagulated-blood: #0e0708;
+  --bone-white: #f3ede0;
+  --muted-ash: #887e74;
+  --crimson-surge: #b11f24;
+  --crimson-glow: rgba(177, 31, 36, 0.65);
+  --flame-pure: #ff4d00;
+  --flame-glow: rgba(255, 77, 0, 0.7);
 
   --font-serif: "Shippori Mincho", serif;
-  --font-display: "Cinzel", serif;
-  --font-sans: "Syne", sans-serif;
+  --font-display: "Cinzel Decorative", serif;
+  --font-classic: "Cinzel", serif;
+  --font-mono: "Syne", sans-serif;
 
-  --ease-fluid: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Thermobaric Kamino Mode */
-body.theme-furnace {
-  --bg-void: #120502;
-  --bg-blood: #220803;
-  --text-bone: #fff6ee;
-  --text-muted: #c99380;
-  --crimson-seal: #ff4500;
-  --crimson-glow: rgba(255, 69, 0, 0.65);
+/* Thermobaric Mode (Kamino Unleashed) */
+body.mode-furnace {
+  --void-black: #140401;
+  --coagulated-blood: #2b0802;
+  --bone-white: #fff3e6;
+  --muted-ash: #c78873;
+  --crimson-surge: #ff4d00;
+  --crimson-glow: rgba(255, 77, 0, 0.8);
 }
 
-/* Base Reset */
+/* Reset & Viewport Constraints */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html {
-  background-color: var(--bg-void);
-  color: var(--text-bone);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  overflow-x: hidden;
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--void-black);
+  color: var(--bone-white);
+  font-family: var(--font-mono);
+  user-select: none;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 1.2s var(--ease-cinematic);
 }
 
-body {
-  min-height: 100vh;
-  position: relative;
-  background-color: var(--bg-void);
-  overflow-x: hidden;
-  transition: background-color 1.2s var(--ease-fluid);
-}
-
-/* ==========================================================================
-   35mm Analog Film Grain Overlay
-   ========================================================================== */
-.noise-layer {
+/* Analog 35mm Film Grain */
+.analog-grain {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Canvas Layers */
+#ambient-canvas, #cleave-canvas {
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100vh;
-  pointer-events: none;
-  z-index: 900;
-  opacity: 0.055;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
+
+#ambient-canvas { z-index: 1; pointer-events: none; }
+#cleave-canvas { z-index: 900; pointer-events: none; }
 
 /* ==========================================================================
-   Living 60 FPS Canvases
+   SPATIAL HUD: The Four Cardinal Anchors
    ========================================================================== */
-#domain-canvas {
+.domain-hud {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
+  inset: 0;
+  z-index: 50;
   pointer-events: none;
-}
-
-#slice-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 950;
-  pointer-events: none;
-}
-
-main {
-  position: relative;
-  z-index: 10;
-}
-
-/* ==========================================================================
-   Floating Editorial Header
-   ========================================================================== */
-.domain-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 2.2rem 4rem;
+  padding: 2.5rem 3.5rem;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  z-index: 100;
-  background: linear-gradient(180deg, rgba(6, 5, 6, 0.9) 0%, transparent 100%);
+}
+
+.hud-anchor {
   pointer-events: auto;
 }
 
-.header-mark {
+/* North Anchor */
+.anchor-north {
   display: flex;
   align-items: center;
   gap: 1.5rem;
 }
 
-.kanji-seal {
+.heian-seal {
   font-family: var(--font-serif);
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: 900;
-  color: var(--crimson-seal);
-  border: 1px solid var(--crimson-seal);
-  padding: 0.1rem 0.5rem;
-  letter-spacing: 0.15em;
-  text-shadow: 0 0 20px var(--crimson-glow);
-  transition: all 0.6s ease;
+  color: var(--crimson-surge);
+  border: 1px solid var(--crimson-surge);
+  padding: 0.2rem 0.6rem;
+  box-shadow: 0 0 20px var(--crimson-glow);
+  letter-spacing: 0.2em;
 }
 
-.header-titles {
+.anchor-meta {
   display: flex;
   flex-direction: column;
 }
 
-.title-main {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 900;
+.meta-label {
+  font-family: var(--font-classic);
+  font-size: 0.65rem;
   letter-spacing: 0.25em;
-  color: var(--text-bone);
+  color: var(--muted-ash);
 }
 
-.title-sub {
-  font-family: var(--font-display);
+.meta-val {
+  font-family: var(--font-classic);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* East Anchor (Furnace Heat Gauge) */
+.anchor-east {
+  position: absolute;
+  top: 2.5rem;
+  right: 3.5rem;
+  text-align: right;
+}
+
+.thermal-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.gauge-title {
+  font-family: var(--font-classic);
   font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  color: var(--text-muted);
+  letter-spacing: 0.25em;
+  color: var(--muted-ash);
 }
 
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
+.gauge-status {
+  font-family: var(--font-classic);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--crimson-surge);
 }
 
-.furnace-pill {
-  background: transparent;
-  border: 1px solid rgba(241, 235, 217, 0.2);
-  color: var(--text-bone);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  padding: 0.6rem 1.4rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  transition: all 0.4s ease;
+.gauge-bar {
+  width: 140px;
+  height: 2px;
+  background: rgba(243, 237, 224, 0.15);
+  margin-top: 0.25rem;
+  overflow: hidden;
 }
 
-.furnace-pill:hover {
-  border-color: var(--crimson-seal);
-  box-shadow: 0 0 20px var(--crimson-glow);
+.gauge-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--crimson-surge);
+  box-shadow: 0 0 10px var(--crimson-glow);
+  transition: width 0.8s var(--ease-cinematic);
 }
 
-.pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--text-muted);
-  transition: all 0.4s ease;
-}
-
-body.theme-furnace .pill-dot {
-  background: var(--flame-pure);
-  box-shadow: 0 0 10px var(--flame-pure);
-}
-
-.relic-meter {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.meter-num {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 900;
-  color: var(--crimson-seal);
-}
-
-.meter-txt {
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   Hero Stage: Monumental Editorial Collage
-   ========================================================================== */
-.hero-stage {
-  min-height: 100vh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 10rem 4rem 6rem 8rem;
-}
-
-/* Left Vertical Calligraphy Banner */
-.calligraphy-ribbon {
+/* West Anchor (Vertical Heian Incantation) */
+.anchor-west {
   position: absolute;
   left: 3.5rem;
   top: 50%;
   transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
+}
+
+.vertical-incantation {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: rgba(241, 235, 217, 0.25);
+  font-size: 1.1rem;
   writing-mode: vertical-rl;
-  letter-spacing: 0.35em;
-  pointer-events: none;
-}
-
-.ribbon-spacer {
-  height: 2.5rem;
-}
-
-.hero-composition {
-  max-width: 62rem;
-  position: relative;
-  z-index: 2;
-}
-
-.mythic-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 2rem;
-}
-
-.vermilion-stamp {
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
-  background: var(--crimson-seal);
-  color: var(--text-bone);
-  padding: 0.2rem 0.5rem;
-  box-shadow: 0 0 15px var(--crimson-glow);
-}
-
-.badge-text {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  color: var(--text-muted);
-}
-
-.hero-title-group {
-  margin-bottom: 2rem;
-}
-
-.hero-super-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 5.5rem);
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  line-height: 0.95;
-  color: var(--text-bone);
-}
-
-.hero-overlap-row {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-}
-
-.kanji-watermark {
-  position: absolute;
-  left: -2rem;
-  top: -3.5rem;
-  font-family: var(--font-serif);
-  font-size: clamp(6rem, 16vw, 15rem);
-  font-weight: 900;
-  color: rgba(241, 235, 217, 0.035);
+  letter-spacing: 0.45em;
+  color: rgba(243, 237, 224, 0.2);
   line-height: 1;
-  pointer-events: none;
-  z-index: -1;
-  transition: color 0.8s ease;
 }
 
-body.theme-furnace .kanji-watermark {
-  color: rgba(255, 69, 0, 0.08);
-}
-
-.hero-main-title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(3.2rem, 8.5vw, 8rem);
-  font-weight: 400;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--text-bone);
-  letter-spacing: 0.05em;
-  transition: -webkit-text-stroke 0.8s ease;
-}
-
-body.theme-furnace .hero-main-title {
-  -webkit-text-stroke: 1.5px var(--flame-pure);
-  text-shadow: 0 0 40px var(--crimson-glow);
-}
-
-.hero-prose {
-  font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-  line-height: 1.85;
-  color: var(--text-muted);
-  max-width: 44rem;
-  margin-bottom: 3.5rem;
-}
-
-.hero-interactions {
-  display: flex;
-  align-items: center;
-  gap: 3.5rem;
-  flex-wrap: wrap;
-}
-
-.sacred-link {
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 1.25rem;
-  color: var(--text-bone);
-}
-
-.link-circle {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid var(--crimson-seal);
-  background: var(--crimson-seal);
-  box-shadow: 0 0 16px var(--crimson-glow);
-  transition: transform 0.4s ease;
-}
-
-.sacred-link:hover .link-circle {
-  transform: scale(1.6);
-}
-
-.link-label {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.25em;
-  border-bottom: 1px solid rgba(241, 235, 217, 0.25);
-  padding-bottom: 0.25rem;
-  transition: border-color 0.3s ease;
-}
-
-.sacred-link:hover .link-label {
-  border-color: var(--crimson-seal);
-}
-
-.slice-prompt {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  color: var(--text-muted);
-}
-
-.slash-line {
-  width: 32px;
-  height: 1px;
-  background: var(--crimson-seal);
-  transform: rotate(-30deg);
-}
-
-.coordinate-marker {
-  position: absolute;
-  right: 4rem;
-  bottom: 4rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  font-family: var(--font-display);
-  font-size: 0.65rem;
-  letter-spacing: 0.3em;
-  color: var(--text-muted);
-  writing-mode: vertical-rl;
-}
-
-.vert-tracer {
-  width: 1px;
-  height: 60px;
-  background: linear-gradient(180deg, var(--crimson-seal), transparent);
-}
-
-/* ==========================================================================
-   Section 1: The 20 Hanging Cursed Talismans (Organic Stream)
-   Zero cards! Organic torn paper strips hanging in physical space.
-   ========================================================================== */
-.talisman-section {
-  padding: 8rem 0 8rem 4rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.talisman-header {
-  margin-bottom: 4rem;
-  padding-right: 4rem;
+/* South Anchor */
+.anchor-south {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 2rem;
+  border-top: 1px solid rgba(243, 237, 224, 0.08);
+  padding-top: 1.25rem;
 }
 
-.section-seal {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  color: var(--crimson-seal);
-  letter-spacing: 0.3em;
-  display: block;
-  margin-bottom: 0.75rem;
-}
-
-.section-heading {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  letter-spacing: 0.05em;
-}
-
-.section-subtext {
-  font-family: var(--font-serif);
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  max-width: 28rem;
-  line-height: 1.7;
-}
-
-/* Horizontal Floating Stream */
-.talisman-track-wrapper {
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 3rem 0;
-}
-
-.talisman-track-wrapper::-webkit-scrollbar {
-  display: none;
-}
-
-.talisman-stream {
-  display: flex;
-  gap: 2.75rem;
-  padding-right: 6rem;
-  width: max-content;
-}
-
-/* Individual Hanging Torn Talisman Strip */
-.talisman-strip {
-  position: relative;
-  width: 290px;
-  min-height: 480px;
-  background: var(--parchment-base);
-  color: var(--parchment-ink);
-  padding: 3rem 2rem 2.5rem;
-  cursor: pointer;
-  user-select: none;
+.spatial-coords {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.6s var(--ease-fluid), filter 0.6s ease;
-  
-  /* Organic Jagged Torn Paper Edges */
-  clip-path: polygon(
-    0% 0%, 100% 0%, 
-    97% 25%, 100% 50%, 96% 75%, 100% 100%, 
-    65% 97%, 35% 100%, 0% 98%, 
-    3% 75%, 0% 50%, 4% 25%
-  );
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.8));
+  font-family: var(--font-classic);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-ash);
+  gap: 0.25rem;
 }
 
-.talisman-strip:hover {
-  transform: translateY(-16px) rotate(-1.5deg);
-  filter: drop-shadow(0 30px 45px rgba(168, 28, 28, 0.4));
+.coords-accent {
+  color: var(--crimson-surge);
 }
 
-.talisman-strip.unsealed {
-  background: #f4ecdc;
-  transform: translateY(-8px);
-}
-
-.talisman-stamp-top {
-  position: absolute;
-  top: 1rem;
-  right: 1.5rem;
-  width: 32px;
-  height: 32px;
-  border: 2px solid #8e1515;
-  color: #8e1515;
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(12deg);
-}
-
-.talisman-num {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 900;
+.interact-hint {
+  font-family: var(--font-classic);
+  font-size: 0.7rem;
   letter-spacing: 0.25em;
-  color: #6d1111;
-  margin-bottom: 2rem;
-}
-
-.talisman-calligraphy {
-  font-family: var(--font-serif);
-  font-size: 2.2rem;
-  font-weight: 900;
-  writing-mode: vertical-rl;
-  letter-spacing: 0.3em;
-  color: #1a1512;
-  margin-bottom: 2rem;
-}
-
-.talisman-lore {
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: #453b34;
-  margin-top: auto;
-}
-
-.talisman-wax-seal {
-  position: absolute;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  width: 24px;
-  height: 24px;
-  background: #8e1515;
-  border-radius: 50%;
-  box-shadow: 0 0 10px rgba(142, 21, 21, 0.5);
+  color: var(--muted-ash);
 }
 
 /* ==========================================================================
-   Section 2: The Anatomy of Slaughter (Spatial Dissection Canvas)
-   Zero cards! Split across an organic angular fracture plane.
+   CRUCIBLE VIEWPORT: Center Interactive Stage
    ========================================================================== */
-.dissection-section {
+.crucible-viewport {
   position: relative;
-  padding: 12rem 4rem;
-  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.dissection-bg-art {
+/* ROTARY APPARATUS */
+.rotary-stage {
   position: absolute;
-  top: 0;
-  left: 0;
+  width: min(85vw, 680px);
+  height: min(85vw, 680px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.rotary-stage:active {
+  cursor: grabbing;
+}
+
+/* Orbiting SVG Ring */
+.orbit-ring {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
+  animation: slowOrbit 60s linear infinite;
 }
 
-.slash-geometry-line {
-  position: absolute;
-  width: 150vw;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--crimson-seal), transparent);
-  left: -25vw;
+@keyframes slowOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.slash-geometry-line.angle-1 {
-  top: 35%;
-  transform: rotate(-18deg);
-  opacity: 0.4;
+.ring-svg {
+  width: 100%;
+  height: 100%;
 }
 
-.slash-geometry-line.angle-2 {
-  top: 65%;
-  transform: rotate(-18deg);
-  opacity: 0.2;
+.ring-track {
+  fill: none;
+  stroke: rgba(243, 237, 224, 0.06);
+  stroke-width: 1px;
 }
 
-.dissection-layout {
-  position: relative;
-  z-index: 2;
-  max-width: 76rem;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 4rem;
+.ring-track.inner {
+  stroke-dasharray: 4 8;
+  stroke: rgba(177, 31, 36, 0.25);
 }
 
-.dissection-col {
-  position: relative;
-  padding: 3rem 0;
-}
-
-.kanji-gigantic {
+.ring-glyphs {
   font-family: var(--font-serif);
-  font-size: clamp(6rem, 14vw, 12rem);
+  font-size: 0.9rem;
+  letter-spacing: 0.35em;
+  fill: rgba(243, 237, 224, 0.18);
+}
+
+/* The Relic Wheel holding the 20 nodes */
+.relic-wheel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+}
+
+/* Individual Relic Spokes on the Wheel */
+.relic-spoke {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border: 1px solid rgba(243, 237, 224, 0.2);
+  background: var(--void-black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-cinematic);
+}
+
+.relic-spoke:hover {
+  border-color: var(--crimson-surge);
+  transform: scale(1.3);
+  box-shadow: 0 0 20px var(--crimson-glow);
+}
+
+.relic-spoke.active {
+  border-color: var(--crimson-surge);
+  background: var(--crimson-surge);
+  box-shadow: 0 0 25px var(--crimson-glow);
+  transform: scale(1.4);
+}
+
+.spoke-num {
+  font-family: var(--font-classic);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--bone-white);
+}
+
+/* Center Core Altar */
+.altar-core {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 237, 224, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(14, 7, 8, 0.95) 0%, rgba(5, 4, 5, 0.98) 100%);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.6s var(--ease-spring), border-color 0.6s ease;
+}
+
+.altar-core:hover {
+  transform: scale(1.08);
+  border-color: var(--crimson-surge);
+}
+
+.core-radial-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, var(--crimson-glow) 0%, transparent 70%);
+  filter: blur(20px);
+  z-index: -1;
+  opacity: 0.5;
+  transition: opacity 0.8s ease;
+}
+
+.altar-core:hover .core-radial-glow {
+  opacity: 1;
+}
+
+.core-eye-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.mark-kanji {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
   font-weight: 900;
-  line-height: 0.8;
-  color: rgba(241, 235, 217, 0.08);
-  margin-bottom: 2rem;
+  color: var(--crimson-surge);
+  line-height: 1;
+  text-shadow: 0 0 25px var(--crimson-glow);
+}
+
+.mark-sub {
+  font-family: var(--font-classic);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--bone-white);
+}
+
+/* ==========================================================================
+   LORE MONOLITH: Floating Dynamic Monograph
+   ========================================================================== */
+.lore-monolith {
+  position: absolute;
+  bottom: 6rem;
+  left: 3.5rem;
+  max-width: 32rem;
   pointer-events: none;
-  transition: color 0.6s ease;
+  z-index: 30;
 }
 
-.kanji-gigantic.crimson {
-  color: rgba(168, 28, 28, 0.15);
+.monolith-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
 }
 
-.dissection-col:hover .kanji-gigantic {
-  color: var(--crimson-glow);
-}
-
-.type-badge {
-  font-family: var(--font-display);
+.relic-index {
+  font-family: var(--font-classic);
   font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  color: var(--text-muted);
+  letter-spacing: 0.25em;
+  color: var(--crimson-surge);
+}
+
+.relic-type {
+  font-family: var(--font-classic);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-ash);
+}
+
+.monolith-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
+}
+
+.monolith-prose {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--muted-ash);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+.monolith-stats {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.stat-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.unit-label {
+  font-family: var(--font-classic);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--muted-ash);
+}
+
+.unit-val {
+  font-family: var(--font-classic);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--bone-white);
+}
+
+/* ==========================================================================
+   BOTTOM TACTICAL NAVIGATION
+   ========================================================================== */
+.crucible-nav {
+  position: absolute;
+  bottom: 2.5rem;
+  display: flex;
+  gap: 1.5rem;
+  z-index: 40;
+}
+
+.nav-node {
+  background: rgba(14, 7, 8, 0.8);
+  border: 1px solid rgba(243, 237, 224, 0.15);
+  color: var(--bone-white);
+  padding: 0.7rem 1.6rem;
+  font-family: var(--font-classic);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.4s var(--ease-cinematic);
+}
+
+.nav-node:hover {
+  border-color: var(--crimson-surge);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px var(--crimson-glow);
+}
+
+.nav-node.active {
+  border-color: var(--crimson-surge);
+  background: rgba(177, 31, 36, 0.2);
+}
+
+.node-num {
+  color: var(--crimson-surge);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SHRINE MATRIX OVERLAY (Mode II)
+   ========================================================================== */
+.shrine-matrix-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 4, 5, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease-cinematic);
+}
+
+.shrine-matrix-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.matrix-content {
+  display: flex;
+  align-items: center;
+  max-width: 64rem;
+  gap: 4rem;
+  padding: 2rem;
+}
+
+.matrix-blade {
+  flex: 1;
+  text-align: center;
+}
+
+.blade-kanji {
+  font-family: var(--font-serif);
+  font-size: 6rem;
+  font-weight: 900;
+  color: rgba(243, 237, 224, 0.1);
   display: block;
   margin-bottom: 1rem;
 }
 
-.type-badge.red {
-  color: var(--crimson-seal);
+.blade-kanji.crimson {
+  color: var(--crimson-surge);
+  text-shadow: 0 0 40px var(--crimson-glow);
 }
 
-.technique-name {
+.matrix-blade h2 {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4vw, 3.8rem);
-  letter-spacing: 0.05em;
-  margin-bottom: 1.5rem;
-}
-
-.technique-desc {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  color: var(--text-muted);
-  line-height: 1.8;
-  margin-bottom: 2.5rem;
-}
-
-.stat-line {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(241, 235, 217, 0.1);
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-}
-
-.stat-label {
-  color: var(--text-muted);
-}
-
-.stat-val {
-  color: var(--crimson-seal);
-}
-
-.dissection-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.fracture-stamp {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 900;
-  color: var(--crimson-seal);
-  border: 1px solid var(--crimson-seal);
-  padding: 0.8rem 0.5rem;
-  writing-mode: vertical-rl;
-  text-shadow: 0 0 15px var(--crimson-glow);
-}
-
-/* ==========================================================================
-   Section 3: Kamino Combustion Core
-   ========================================================================== */
-.furnace-section {
-  position: relative;
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8rem 4rem;
-  text-align: center;
-  overflow: hidden;
-}
-
-.furnace-core-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 50vw;
-  height: 50vw;
-  max-width: 600px;
-  max-height: 600px;
-  background: radial-gradient(circle, var(--crimson-glow) 0%, transparent 70%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.incantation-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 550px;
-  height: 550px;
-  pointer-events: none;
-  z-index: 1;
-  animation: rotateChant 35s linear infinite;
-}
-
-@keyframes rotateChant {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-.orbiting-text {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.35em;
-  fill: rgba(241, 235, 217, 0.25);
-}
-
-.furnace-vessel {
-  position: relative;
-  z-index: 2;
-  max-width: 48rem;
-}
-
-.flame-seal {
-  display: inline-block;
-  font-family: var(--font-serif);
   font-size: 2.2rem;
-  font-weight: 900;
-  color: var(--crimson-seal);
-  margin-bottom: 1.5rem;
-  text-shadow: 0 0 25px var(--crimson-glow);
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
 }
 
-.furnace-headline {
-  font-family: var(--font-display);
-  font-size: clamp(3.2rem, 8vw, 6.5rem);
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  margin-bottom: 2rem;
-  line-height: 0.95;
-}
-
-.furnace-sub {
+.matrix-blade p {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: var(--text-muted);
-  line-height: 1.85;
-  margin-bottom: 3.5rem;
+  font-size: 1.1rem;
+  color: var(--muted-ash);
+  line-height: 1.7;
 }
 
-.combustion-trigger {
-  position: relative;
-  background: transparent;
-  border: 1px solid var(--crimson-seal);
-  color: var(--text-bone);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.3em;
-  padding: 1.35rem 3.5rem;
-  cursor: pointer;
-  transition: all 0.5s var(--ease-fluid);
-  overflow: hidden;
+.blade-divider {
+  width: 1px;
+  height: 200px;
+  background: linear-gradient(180deg, transparent, var(--crimson-surge), transparent);
 }
 
-.combustion-trigger:hover {
-  background: var(--crimson-seal);
-  box-shadow: 0 0 50px var(--crimson-glow);
-  transform: scale(1.04);
-}
-
-/* ==========================================================================
-   Footer: Heian Imperium
-   ========================================================================== */
-.domain-footer {
-  position: relative;
-  padding: 8rem 4rem 4rem;
-  text-align: center;
-  background: linear-gradient(180deg, transparent 0%, #030203 100%);
-}
-
-.footer-center {
-  max-width: 48rem;
-  margin: 0 auto;
-}
-
-.footer-seal-large {
-  font-family: var(--font-serif);
-  font-size: 2.4rem;
-  font-weight: 900;
-  letter-spacing: 0.4em;
-  color: var(--crimson-seal);
-  margin-bottom: 2rem;
-}
-
-.footer-quote {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.25rem;
-  color: var(--text-muted);
-  line-height: 1.8;
-  margin-bottom: 3rem;
-}
-
-.footer-rule {
-  width: 60px;
-  height: 1px;
-  background: var(--crimson-seal);
-  margin: 0 auto 3rem;
-}
-
-.footer-details {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.25em;
-  color: var(--text-muted);
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.ascend-link {
-  color: var(--text-bone);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.ascend-link:hover {
-  color: var(--crimson-seal);
-}
-
-/* Responsive Editorial Shifts */
+/* Mobile Responsiveness */
 @media (max-width: 900px) {
-  .hero-stage {
-    padding: 8rem 2rem 4rem 4rem;
+  .domain-hud {
+    padding: 1.5rem;
   }
-  .calligraphy-ribbon {
-    left: 1.5rem;
-  }
-  .domain-header {
-    padding: 1.5rem 2rem;
-  }
-  .dissection-layout {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  .dissection-divider {
+  .anchor-west {
     display: none;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .lore-monolith {
+    left: 1.5rem;
+    bottom: 6rem;
+    max-width: calc(100vw - 3rem);
+  }
+  .crucible-nav {
+    bottom: 1.5rem;
+    gap: 0.5rem;
+  }
+  .nav-node {
+    padding: 0.5rem 1rem;
+    font-size: 0.65rem;
   }
 }
