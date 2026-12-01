@@ -3,221 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RYŌMEN SUKUNA — The King of Curses</title>
-  <meta name="description" content="An avant-garde living archive and interactive domain of Ryōmen Sukuna, the Disgraced One.">
+  <title>RYŌMEN SUKUNA — The Malevolent Crucible</title>
+  <meta name="description" content="An experimental spatial apparatus and living domain of Ryōmen Sukuna.">
 
   <!-- Editorial & Classical Japanese Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Shippori+Mincho:wght@400;700;900&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;700;900&family=Shippori+Mincho:wght@400;700;900&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
 
-  <!-- Smooth Scrolling Engine (Lenis pinned CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <!-- Pinned GSAP CDN for silky physics & rotary momentum -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="theme-shrine">
+<body class="mode-shrine">
 
-  <!-- Tactile 35mm Film Grain Overlay (Eliminates flat digital look) -->
-  <div class="noise-layer" aria-hidden="true"></div>
+  <!-- 35mm Analog Grain Texture -->
+  <div class="analog-grain" aria-hidden="true"></div>
 
-  <!-- Background Living Canvas: Reflective Blood Water & Drifting Embers -->
-  <canvas id="domain-canvas" aria-hidden="true"></canvas>
+  <!-- Living 60 FPS Canvas Layers -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="cleave-canvas" aria-hidden="true"></canvas>
 
-  <!-- Interactive Blade Cleave Canvas (Drag mouse to cut through reality) -->
-  <canvas id="slice-canvas" aria-hidden="true"></canvas>
-
-  <!-- Navigation: Floating Imperial Seal & Divine Controls -->
-  <header class="domain-header">
-    <div class="header-mark">
-      <span class="kanji-seal">宿儺</span>
-      <div class="header-titles">
-        <span class="title-main">RYŌMEN</span>
-        <span class="title-sub">HEIAN ERA • 1000 YEARS UNCONQUERED</span>
+  <!-- SPATIAL FRAME: The 4 Cardinal Domain Anchors -->
+  <aside class="domain-hud" aria-hidden="true">
+    <!-- North Anchor -->
+    <div class="hud-anchor anchor-north">
+      <div class="heian-seal">宿儺</div>
+      <div class="anchor-meta">
+        <span class="meta-label">INNATE BOUNDARY</span>
+        <span class="meta-val">FUKUMA MIZUSHI • 伏魔御廚子</span>
       </div>
     </div>
 
-    <div class="header-actions">
-      <button id="furnace-toggle" class="furnace-pill" aria-label="Toggle Kamino Fire Mode">
-        <span class="pill-dot"></span>
-        <span class="pill-label">FURNACE: DORMANT</span>
-      </button>
-      <div class="relic-meter">
-        <span class="meter-num" id="finger-count">20</span>
-        <span class="meter-txt">SOUL SHARDS SEALED</span>
+    <!-- East Anchor -->
+    <div class="hud-anchor anchor-east">
+      <div class="thermal-gauge">
+        <span class="gauge-title">FURNACE STATE</span>
+        <span class="gauge-status" id="furnace-status">DORMANT • 0°C</span>
+        <div class="gauge-bar"><div class="gauge-fill" id="thermal-bar"></div></div>
       </div>
     </div>
-  </header>
 
-  <!-- Main Non-Boxy Experience -->
-  <main id="smooth-content">
+    <!-- West Anchor -->
+    <div class="hud-anchor anchor-west">
+      <div class="vertical-incantation">
+        <span>竜</span><span>鱗</span><span>反</span><span>発</span><span>番</span><span>の</span><span>流</span><span>星</span>
+      </div>
+    </div>
 
-    <!-- HERO: The King's Descent -->
-    <section class="hero-stage" id="awakening">
+    <!-- South Anchor -->
+    <div class="hud-anchor anchor-south">
+      <div class="spatial-coords">
+        <span>HEIAN ERA • KYOTO SANCTUM</span>
+        <span class="coords-accent">RADIUS: 200M BARRIERLESS EXPANSION</span>
+      </div>
+      <div class="interact-hint">DRAG TO ROTATE WHEEL • SLASH TO CLEAVE</div>
+    </div>
+  </aside>
+
+  <!-- CENTRAL APPARATUS: The Crucible -->
+  <main class="crucible-viewport">
+
+    <!-- Centerpiece 1: The Massive 20-Spoke Relic Dial -->
+    <div class="rotary-stage" id="rotary-stage">
       
-      <!-- Organic Vertical Calligraphy Ribbon -->
-      <aside class="calligraphy-ribbon" aria-hidden="true">
-        <span>天</span><span>上</span><span>天</span><span>下</span>
-        <span class="ribbon-spacer"></span>
-        <span>唯</span><span>我</span><span>独</span><span>尊</span>
-      </aside>
-
-      <!-- Center Monumental Art & Typography Collage -->
-      <div class="hero-composition">
-        
-        <div class="mythic-badge">
-          <span class="vermilion-stamp">禁</span>
-          <span class="badge-text">CALAMITY OF THE TENTH CENTURY</span>
-        </div>
-
-        <div class="hero-title-group">
-          <h1 class="hero-super-title">THE DISGRACED</h1>
-          <div class="hero-overlap-row">
-            <span class="kanji-watermark" aria-hidden="true">両面</span>
-            <span class="hero-main-title">SOVEREIGN</span>
-          </div>
-        </div>
-
-        <p class="hero-prose">
-          Neither revered as a god nor feared as an equal. 
-          Sukuna exists purely as an absolute natural catastrophe—unbound by morals, 
-          dissecting gods and sorcerers upon an altar of bleached ox bone.
-        </p>
-
-        <div class="hero-interactions">
-          <a href="#relic-stream" class="sacred-link">
-            <span class="link-circle"></span>
-            <span class="link-label">UNROLL THE 20 TALISMANS</span>
-          </a>
-          <div class="slice-prompt">
-            <span class="slash-line"></span>
-            <span>DRAG CURSOR FREELY TO CLEAVE</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Floating Heian Coordinate Marker -->
-      <div class="coordinate-marker" aria-hidden="true">
-        <span>KYOTO INNATE REALM</span>
-        <div class="vert-tracer"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: THE 20 HANGING CURSED TALISMANS (Horizontal Floating Stream) -->
-    <section class="talisman-section" id="relic-stream">
-      
-      <div class="talisman-header">
-        <div class="header-left">
-          <span class="section-seal">封印</span>
-          <h2 class="section-heading">The Twenty Cursed Relics</h2>
-        </div>
-        <p class="section-subtext">
-          Drag horizontally. Touch a talisman to break its wax seal and release its dormant lore.
-        </p>
-      </div>
-
-      <!-- Fluid Horizontal Scroll Stream (No rectangular cards!) -->
-      <div class="talisman-track-wrapper">
-        <div class="talisman-stream" id="reliquary-container">
-          <!-- Dynamically populated with torn paper talismans by script.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: THE ANATOMY OF SLAUGHTER (Spatial Dissection Canvas) -->
-    <section class="dissection-section" id="techniques">
-      
-      <div class="dissection-bg-art" aria-hidden="true">
-        <div class="shrine-silhouette"></div>
-        <div class="slash-geometry-line angle-1"></div>
-        <div class="slash-geometry-line angle-2"></div>
-      </div>
-
-      <div class="dissection-layout">
-        
-        <div class="dissection-col technique-dismantle">
-          <div class="kanji-gigantic">解</div>
-          <div class="technique-meta">
-            <span class="type-badge">SURGICAL DEFAULT</span>
-            <h3 class="technique-name">Dismantle</h3>
-            <p class="technique-desc">
-              The invisible gale of destruction. Targets inanimate matter and cursed energy signatures with zero friction, reducing monuments to micro-dust before the sound arrives.
-            </p>
-            <div class="stat-line">
-              <span class="stat-label">RANGE</span>
-              <span class="stat-val">200 METERS PERIMETER</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="dissection-divider">
-          <span class="fracture-stamp">捌</span>
-        </div>
-
-        <div class="dissection-col technique-cleave">
-          <div class="kanji-gigantic crimson">捌</div>
-          <div class="technique-meta">
-            <span class="type-badge red">ADAPTIVE EXECUTION</span>
-            <h3 class="technique-name">Cleave</h3>
-            <p class="technique-desc">
-              The tailor-made executioner. Calibrates cursed power in a fraction of a millisecond to match the target’s physical toughness, guaranteeing clean, effortless bifurcation.
-            </p>
-            <div class="stat-line">
-              <span class="stat-label">RESISTANCE</span>
-              <span class="stat-val">INEFFECTIVE</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECTION 3: KAMINO (The Thermobaric Combustion Core) -->
-    <section class="furnace-section" id="divine-flame">
-      <div class="furnace-core-glow" aria-hidden="true"></div>
-      
-      <!-- Rotating Sacred Incantation Ring -->
-      <div class="incantation-ring" aria-hidden="true">
-        <svg viewBox="0 0 500 500">
-          <path id="textPath" d="M 250, 250 m -190, 0 a 190,190 0 1,1 380,0 a 190,190 0 1,1 -380,0" fill="none" />
-          <text>
-            <textPath href="#textPath" class="orbiting-text">
-              DRAGON SCALES • RECOIL • PEALS OF THUNDER • METEOR • HEIAN IMPERIUM • 
+      <!-- Outer Orbiting Kanji Ring -->
+      <div class="orbit-ring" id="orbit-ring" aria-hidden="true">
+        <svg viewBox="0 0 800 800" class="ring-svg">
+          <circle cx="400" cy="400" r="370" class="ring-track" />
+          <circle cx="400" cy="400" r="320" class="ring-track inner" />
+          <path id="chantPath" d="M 400, 400 m -340, 0 a 340,340 0 1,1 680,0 a 340,340 0 1,1 -680,0" fill="none"/>
+          <text class="ring-glyphs">
+            <textPath href="#chantPath">
+              両面宿儺 • 伏魔御廚子 • 解 • 捌 • 開 • 神火 • 唯我独尊 • 虚空 • 骨海 • 
             </textPath>
           </text>
         </svg>
       </div>
 
-      <div class="furnace-vessel">
-        <span class="flame-seal">開</span>
-        <h2 class="furnace-headline">KAMINO</h2>
-        <p class="furnace-sub">
-          When Cleave and Dismantle finish pulverizing the domain into combustible dust, 
-          the King utters a single syllable to ignite total thermobaric devastation.
-        </p>
-
-        <button id="ignite-button" class="combustion-trigger">
-          <span class="flare-pulse" aria-hidden="true"></span>
-          <span class="trigger-text">UNLEASH THE FLAME ARROW</span>
-        </button>
+      <!-- The Tactile 20-Relic Rotary Core -->
+      <div class="relic-wheel" id="relic-wheel">
+        <!-- 20 Relic nodes injected dynamically by script.js -->
       </div>
-    </section>
 
-    <!-- FOOTER: The Heian Crypt -->
-    <footer class="domain-footer">
-      <div class="footer-center">
-        <div class="footer-seal-large">伏魔御廚子</div>
-        <p class="footer-quote">
-          “You did well. I will not forget you for as long as I live.”
-        </p>
-        <div class="footer-rule"></div>
-        <div class="footer-details">
-          <span>TENTH-CENTURY JUJUTSU MONOGRAPH</span>
-          <a href="#awakening" class="ascend-link">ASCEND TO APEX ↑</a>
+      <!-- Center Altar Core: Sukuna's Gaze -->
+      <div class="altar-core" id="altar-core">
+        <div class="core-radial-glow"></div>
+        <div class="core-eye-mark">
+          <span class="mark-kanji">開</span>
+          <span class="mark-sub">KAMINO</span>
         </div>
       </div>
-    </footer>
+
+    </div>
+
+    <!-- Centerpiece 2: The Dynamic Relic Lore Monolith (Overlays dynamically) -->
+    <div class="lore-monolith" id="lore-monolith">
+      <div class="monolith-eyebrow">
+        <span class="relic-index" id="active-relic-index">RELIC 01 / 20</span>
+        <span class="relic-type" id="active-relic-type">RIGHT INDEX FINGER</span>
+      </div>
+      <h1 class="monolith-title" id="active-relic-title">THE FIRST CALAMITY</h1>
+      <p class="monolith-prose" id="active-relic-lore">
+        Ingested by the vessel within Sugisawa High School. The slumber of a millennium ruptured in a single heartbeat, reawakening the King of Curses into the modern era.
+      </p>
+      <div class="monolith-stats">
+        <div class="stat-unit">
+          <span class="unit-label">CURSED RESERVE</span>
+          <span class="unit-val" id="active-relic-power">5.0% PRIMORDIAL</span>
+        </div>
+        <div class="stat-unit">
+          <span class="unit-label">ANATOMICAL ESSENCE</span>
+          <span class="unit-val" id="active-relic-technique">DISMANTLE MATRIX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centerpiece 3: Mode Switcher & Tactical Trigger Bar -->
+    <nav class="crucible-nav">
+      <button class="nav-node active" data-mode="relics">
+        <span class="node-num">I</span>
+        <span class="node-txt">THE 20 SEALS</span>
+      </button>
+      <button class="nav-node" data-mode="shrine">
+        <span class="node-num">II</span>
+        <span class="node-txt">MALEVOLENT SHRINE</span>
+      </button>
+      <button class="nav-node" data-mode="furnace" id="trigger-furnace">
+        <span class="node-num">III</span>
+        <span class="node-txt">KAMINO: OPEN</span>
+      </button>
+    </nav>
+
+    <!-- Modal Overlay: Malevolent Shrine Dissection Matrix (Activated via Mode II) -->
+    <div class="shrine-matrix-overlay" id="shrine-overlay">
+      <div class="matrix-content">
+        <div class="matrix-blade dismantle-blade">
+          <span class="blade-kanji">解</span>
+          <h2>DISMANTLE</h2>
+          <p>Continuous surgical shearing of inanimate objects and cursed flow.</p>
+        </div>
+        <div class="blade-divider"></div>
+        <div class="matrix-blade cleave-blade">
+          <span class="blade-kanji crimson">捌</span>
+          <h2>CLEAVE</h2>
+          <p>Instantaneous adaptive decapitation calibrated to target resilience.</p>
+        </div>
+      </div>
+    </div>
 
   </main>
 
